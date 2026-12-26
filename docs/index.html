@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electro v1.0.0 — Інструкція користувача (UK)</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../">
+          <img src="../assets/icon.png" alt="Electro" />
+          <span>Electro</span>
+          <span class="brand-ver">v1.0.0</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="../">← На головну</a>
+          <a href="./Electro-Manual-v1.0-UK.pdf" download>⬇ Завантажити PDF</a>
+          <a href="https://github.com/Electro-Panel/electro-panel.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+
+        <div class="header-controls">
+          <a class="ctrl-btn active" href="./index.html">UK</a>
+          <a class="ctrl-btn" href="./en.html">EN</a>
+          <button type="button" class="ctrl-btn" onclick="window.print()">🖨 Друк</button>
+          <button type="button" class="ctrl-btn" id="theme-toggle" onclick="toggleSiteTheme()">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="doc-layout">
+      <aside class="doc-toc" aria-label="Зміст">
+        <p class="doc-toc-title">Зміст</p>
+        <ol>
+          <li><a href="#s1">Встановлення та перший запуск</a></li>
+          <li><a href="#s2">Робочі режими та 2 монітори</a></li>
+          <li><a href="#s3">DIN-щит і 17 компонентів</a></li>
+          <li><a href="#s4">Інспектор пристрою</a></li>
+          <li><a href="#s5">Однолінійна схема та мітки</a></li>
+          <li><a href="#s6">Перевірки безпеки (ПУЕ / IEC)</a></li>
+          <li><a href="#s7">Мультищитові проєкти</a></li>
+          <li><a href="#s8">Документація, наклейки 1:1 та Пам'ятка</a></li>
+          <li><a href="#s9">Налаштування, клавіші й оновлення</a></li>
+        </ol>
+      </aside>
+
+      <main class="doc-content">
+        <div class="print-cover">
+          <div class="print-cover-brand">
+            <img src="../assets/icon.png" alt="Electro" />
+            <div>
+              <h1>Electro — Інструкція користувача</h1>
+              <div class="print-cover-meta">
+                Версія <strong>1.0.0</strong> · Windows 10/11 Desktop · Автор: Дмитро Вялков · https://electro-panel.github.io/
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section id="s1">
+          <h2>1. Встановлення та перший запуск</h2>
+          <p>
+            <strong>Electro</strong> — локальна офлайн-програма для проєктування електричних розподільчих щитів,
+            однолінійних схем, перевірок електробезпеки та підготовки комплекту документації для монтажника й замовника.
+            Програма не потребує інтернету, реєстрації чи хмарних акаунтів.
+          </p>
+
+          <h3>Встановлення на Windows 10/11</h3>
+          <ol>
+            <li>Завантажте інсталятор зі сторінки <a href="https://github.com/Electro-Panel/electro-panel.github.io/releases/latest">Releases</a>:
+              <strong><code>Electro_1.0.0_x64-setup.exe</code></strong> (рекомендовано) або <code>Electro_1.0.0_x64_en-US.msi</code>.</li>
+            <li>Запустіть інсталятор та дотримуйтесь кроків майстра встановлення.</li>
+            <li>У тестовій версії v1.0.0 файл не має платного сертифіката підпису коду. Якщо з'явиться вікно <em>Windows Defender SmartScreen</em> («Windows захистила ваш ПК»), натисніть <strong>«Докладніше» → «Виконати в будь-якому разі»</strong>.</li>
+          </ol>
+
+          <h3>Перший запуск і збереження проєктів</h3>
+          <ul>
+            <li>При першому запуску програма автоматично обирає українську мову, якщо у Windows встановлено локаль <code>uk</code>. Перемкнути мову чи тему (Світла / Темна) можна у <strong>Налаштуваннях (<kbd>Ctrl</kbd>+<kbd>,</kbd>)</strong>.</li>
+            <li>Натисніть <strong>«Демо ▾»</strong> у верхній панелі, щоб миттєво відкрити один із готових прикладів (1-фазна квартира, 3-фазний будинок, мультищитовий проєкт або приклади діагностики).</li>
+            <li>Усі проєкти зберігаються у відкритий файл <strong><code>.electro.json</code></strong>. Перед відкриттям іншого файлу за наявності незбережених змін Electro попередить і запропонує <em>«Зберегти й відкрити»</em>.</li>
+            <li>Увімкнене автозбереження чернетки відновлює останній робочий стан після перезапуску програми.</li>
+          </ul>
+        </section>
+
+        <section id="s2">
+          <h2>2. Робочі режими та мультимоніторність</h2>
+          <p>
+            Уся програма працює з <strong>єдиною моделлю проєкту</strong>: кожна зміна на DIN-щиті одразу відображається
+            на схемі, у перевірках безпеки та в документації.
+          </p>
+          <ul>
+            <li><strong>Щит (DIN)</strong> — фізична компоновка модулів на DIN-рейках у міліметрах, шини <code>PE/N</code>, гребінки, траси та кольори дротів.</li>
+            <li><strong>Схема</strong> — інтерактивна однолінійна схема з <code>IEC</code>-символами або картками, авторозкладкою та мітками дротів.</li>
+            <li><strong>Спліт</strong> — щит і схема поруч із синхронним виділенням елементів.</li>
+            <li><strong>Документація</strong> — специфікація (BOM), Лист з'єднань, бірки проводів, наклейки 1:1 та Пам'ятка клієнта.</li>
+          </ul>
+
+          <h3>Робота на двох моніторах</h3>
+          <p>
+            У десктопній версії можна винести <strong>Щит</strong> або <strong>Схему</strong> в окреме нативне вікно Windows:
+          </p>
+          <ol>
+            <li>Натисніть <strong>«↗ Винести Щит / Винести Схему»</strong> у верхній панелі (або іконку <code>↗</code> у заголовку панелі в режимі <em>Спліт</em>).</li>
+            <li>У другому вікні доступні: живий обмін правками та виділенням, спільний стек <code>Undo / Redo</code>, кнопка <strong>«⇄ Поміняти»</strong> (миттєво міняє Щит і Схему місцями без закриття вікна) та кнопка <strong>«↩ Повернути»</strong>.</li>
+            <li>Для мультищитових проєктів перемикач <strong>Синхронно / Незалежно</strong> (🔒 / 🔓) дозволяє тримати, наприклад, <code>ГРЩ</code> на першому моніторі та поверховий щит на другому.</li>
+          </ol>
+        </section>
+
+        <section id="s3">
+          <h2>3. Проєктування DIN-щита та 17 базових компонентів</h2>
+          <p>
+            Корпус щита задається набором незалежних DIN-рейок (<code>1 модуль = 18 мм</code>) і шинних зон зверху або знизу
+            (<code>PE</code>, <code>N</code>, <code>+24V</code>, <code>0V</code> чи будь-які власні). Доступні пресети корпусів від
+            <code>1×12</code> до <code>6×24</code>, а кожну рейку та шину можна редагувати окремо у вкладці <strong>Корпус</strong>.
+          </p>
+          <p>
+            Версія <strong>v1.0.0</strong> постачається з чистим безбрендовим каталогом із <strong>17 універсальних DIN-пристроїв</strong>.
+            За потреби в інспекторі можна вручну вказати виробника, серію, модель та артикул для BOM.
+          </p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Індекс</th>
+                  <th>Тип пристрою</th>
+                  <th>Типова ширина</th>
+                  <th>Полюси</th>
+                  <th>Типові клеми</th>
+                  <th>Призначення</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="mono-badge">QS</span></td><td>Вимикач навантаження</td><td>2 мод (36 мм)</td><td>2P / 4P</td><td>1,3,5 / 2,4,6</td><td>Головний або груповий рубильник без розчеплювача</td></tr>
+                <tr><td><span class="mono-badge">QF</span></td><td>Автоматичний вимикач</td><td>1 мод (18 мм)</td><td>1P–4P</td><td>1 / 2</td><td>Захист ліній від перевантаження і КЗ (B / C / D)</td></tr>
+                <tr><td><span class="mono-badge">QFD</span></td><td>ПЗВ (УЗО)</td><td>2 мод (36 мм)</td><td>2P / 4P</td><td>1,N / 2,N</td><td>Захист від струмів витоку (AC / A / B / F)</td></tr>
+                <tr><td><span class="mono-badge">QFA</span></td><td>Дифавтомат (RCBO)</td><td>2 мод (36 мм)</td><td>2P / 4P</td><td>1,N / 2,N</td><td>Комбінований захист: автомат + ПЗВ</td></tr>
+                <tr><td><span class="mono-badge">FU</span></td><td>Тримач запобіжника 10×38</td><td>1 мод (18 мм)</td><td>1P–4P</td><td>1 / 2</td><td>Захист ПЗІП, вимірювальних і керуючих кіл</td></tr>
+                <tr><td><span class="mono-badge">QST</span></td><td>Перемикач вводу I-0-II</td><td>4 мод (72 мм)</td><td>2P / 4P</td><td>I, II / OUT</td><td>Ручний ввід резерву (Мережа — 0 — Генератор/Інвертор)</td></tr>
+                <tr><td><span class="mono-badge">XD</span></td><td>Крос-модуль</td><td>4 мод (72 мм)</td><td>1P–4P</td><td>L1,L2,L3,N</td><td>Компактний розподіл фаз і нейтралі на DIN-рейці</td></tr>
+                <tr><td><span class="mono-badge">WH</span></td><td>Лічильник електроенергії</td><td>2 мод (36 мм)</td><td>2P / 4P</td><td>1,N / 2,N</td><td>Внутрішньощитовий 1Ф або 3Ф облік кВт·год</td></tr>
+                <tr><td><span class="mono-badge">KV</span></td><td>Реле напруги</td><td>2 мод (36 мм)</td><td>1P</td><td>L in,N / L out,N</td><td>Захист техніки від підвищеної/зниженої напруги</td></tr>
+                <tr><td><span class="mono-badge">KVS</span></td><td>Реле вибору фаз</td><td>3 мод (54 мм)</td><td>3P</td><td>L1,L2,L3,N / L,N</td><td>Автоматичне живлення 1Ф лінії від найкращої фази</td></tr>
+                <tr><td><span class="mono-badge">KM</span></td><td>Модульний контактор</td><td>1 мод (18 мм)</td><td>2P / 4P</td><td>1,2 + A1,A2</td><td>Комутація навантажень сигналом керування</td></tr>
+                <tr><td><span class="mono-badge">KL</span></td><td>Імпульсне реле</td><td>1 мод (18 мм)</td><td>1P / 2P</td><td>1,2 + A1,A2</td><td>Керування освітленням з кількох місць (кнопками)</td></tr>
+                <tr><td><span class="mono-badge">FV</span></td><td>ПЗІП (ОПН)</td><td>2 мод (36 мм)</td><td>2P / 4P</td><td>L,N / PE</td><td>Захист від імпульсних перенапруг і грози</td></tr>
+                <tr><td><span class="mono-badge">XS</span></td><td>Розетка на DIN-рейку</td><td>2.5 мод (45 мм)</td><td>2P+PE</td><td>L, N, PE</td><td>Сервісна розетка для роутера, автоматики, інструменту</td></tr>
+                <tr><td><span class="mono-badge">HL</span></td><td>Сигнальна лампа</td><td>1 мод (18 мм)</td><td>1P / 3P</td><td>L,N / L1-L3,N</td><td>Візуальна індикація наявності фаз у щиті</td></tr>
+                <tr><td><span class="mono-badge">PS</span></td><td>Блок живлення DC</td><td>2 мод (36 мм)</td><td>2P</td><td>L,N,PE / +V,-V</td><td>Перетворення AC → DC (12V / 24V) для автоматики/LED</td></tr>
+                <tr><td><span class="mono-badge">XT</span></td><td>Клемник DIN</td><td>6 мм</td><td>1/2/3 яруси</td><td>L / N / PE</td><td>Прохідні 1-, 2- та 3-ярусні клемники з незалежними каналами</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Гребінчасті шини та укладка дротів</h3>
+          <ul>
+            <li><strong>Гребінка:</strong> натисніть <strong>«Додати гребінку»</strong> на панелі щита й виділіть ряд сусідніх модулів — підтримуються конфігурації <code>1P</code>, <code>2P</code>, <code>3P</code>, <code>1P+N</code> (зверху або знизу). Зайві дроти-перемички прибираються автоматично.</li>
+            <li><strong>3 режими трасування:</strong> <em>Кабель-канали</em> (між рейками і збоку), <em>Під DIN-рейками</em> (компактні траси) та <em>Прямі перемички</em>.</li>
+            <li><strong>Кольори проводів:</strong> підтримуються одноколірні та двоколірні ізоляції (<code>YE/GN</code>, <code>WH/BU</code>, <code>BN/WH</code>). Довжина кожного дроту рахується в мм з урахуванням запасу на зачистку/вигин і сумується у вкладці <strong>Дроти</strong>.</li>
+            <li><strong>Режим відображення:</strong> перемикайте <em>Дроти</em> / <em>Мітки біля клем</em> / <em>Приховані</em>, щоб не перевантажувати щит.</li>
+          </ul>
+        </section>
+
+        <section id="s4">
+          <h2>4. Інспектор пристрою та прогресивна деталізація</h2>
+          <p>
+            Клік по будь-якому модулю на щиті чи схемі відкриває праву панель <strong>Інспектора</strong>:
+          </p>
+          <ul>
+            <li><strong>Позначення та підпис лінії:</strong> наприклад <code>QF3</code> та «Розетки кухня».</li>
+            <li><strong>Електричні параметри:</strong> полюси, ширина в <code>мм</code> (можна задати до 0.1 мм), номінальний струм, крива <code>B/C/D</code>, струм витоку <code>10/30/100/300 мА</code> та тип ПЗВ, кількість ярусів для <code>XT</code>.</li>
+            <li><strong>Модель навантаження:</strong> потужність <code>кВт</code>, коефіцієнт попиту <code>Kp</code> та <code>cos φ</code> для точного розрахунку струму й балансу фаз.</li>
+            <li><strong>Клеми:</strong> можливість перейменувати або поміняти місцями фізичні клеми (напр. <code>N</code> зліва чи справа).</li>
+            <li><strong>Піктограма для наклейок 1:1:</strong> автопідбір за назвою лінії (укр/англ), вибір зі списку, приховування або завантаження власної SVG-іконки.</li>
+            <li><strong>Дані для закупки (BOM):</strong> ручні поля <em>Виробник</em>, <em>Серія</em>, <em>Модель</em>, <em>Артикул</em>.</li>
+          </ul>
+        </section>
+
+        <section id="s5">
+          <h2>5. Однолінійна схема та мітки дротів</h2>
+          <ul>
+            <li><strong>Стилі вузлів:</strong> <em>IEC-символи</em> (класична інженерна схема) або <em>Картки</em>.</li>
+            <li><strong>Авторозкладка:</strong> будує дерево живлення зверху вниз (ввід → захист → групи → відхідні лінії) без накладання вузлів.</li>
+            <li><strong>Шини N / PE:</strong> компактні прапорці біля апаратів (чистіший кресленик) або суцільні лінії до шин.</li>
+            <li><strong>Мітки проводів і кабелів (Net Labels):</strong> оберіть режим нумерації (наскрізна <code>W1, W2…</code>, фазно-індексна <code>L1-01, N-01, PE-01</code> або адресна <code>від/до</code>). У режимі <em>Довгі як мітки</em> чи <em>Тільки мітки</em> довгі транзитні лінії замінюються перехресними посиланнями.</li>
+            <li><strong>Підсвітка ланцюга:</strong> виділення будь-якого апарата підсвічує весь шлях живлення вгору й униз; наведення на мітку підсвічує всі точки цієї лінії.</li>
+          </ul>
+        </section>
+
+        <section id="s6">
+          <h2>6. Інженерна діагностика безпеки (IEC 60364 / ПУЕ)</h2>
+          <p>
+            Верхній індикатор стану та вкладка <strong>Діагностика</strong> безперервно перевіряють схему на рівнях
+            <strong>Помилка</strong> та <strong>Попередження</strong>:
+          </p>
+          <ul>
+            <li><strong>Переріз провідника:</strong> перевірка відповідності <code>Cu</code> / <code>Al</code> номіналу вищестоящого апарата захисту (вкл. мінімум <code>2.5 мм²</code> для <code>Al</code> та перевірку <code>PE</code>).</li>
+            <li><strong>Селективність:</strong> контроль каскаду автоматів (інверсія номіналів, коефіцієнт <code>≥ 1.6×</code>, інверсія кривих <code>B/C/D</code>).</li>
+            <li><strong>Захист ПЗВ:</strong> перевірка, що номінал ПЗВ захищено ввідним автоматом або сумою номіналів нижчестоящих автоматів, а також селективність витоку.</li>
+            <li><strong>Навантаження та <code>cos φ</code>:</strong> попередження при перевищенні розрахунковим струмом номіналу автомата або при низькому <code>cos φ</code>.</li>
+            <li><strong>Баланс фаз (3Φ):</strong> розподіл навантаження по <code>L1 / L2 / L3</code> і попередження при перекосі понад <code>15%</code>.</li>
+          </ul>
+          <p>
+            Клік по будь-якому пункту діагностики одразу фокусує й підсвічує проблемний модуль, дріт або гребінку (навіть якщо він у сусідньому щиті проєкту).
+          </p>
+        </section>
+
+        <section id="s7">
+          <h2>7. Мультищитові проєкти та міжщитові лінії</h2>
+          <p>
+            Панель вкладок щитів під верхнім меню дозволяє вести весь об'єкт в одному файлі <code>.electro.json</code>
+            (<code>schemaVersion: 2</code>; старі файли <code>v1</code> мігрують автоматично):
+          </p>
+          <ul>
+            <li>Створення, дублювання, перейменування, зміна порядку (перетягуванням) та видалення щитів із захистом останнього щита.</li>
+            <li><strong>Міжщитова лінія живлення:</strong> в інспекторі відхідного апарата щита-джерела (напр. <code>ГРЩ</code>) натисніть підключення до підщита (напр. <code>ЩО-1</code>) та вкажіть жильність, матеріал <code>Cu/Al</code>, переріз і довжину кабелю.</li>
+            <li>Система автоматично перевіряє <strong>каскадну селективність між щитами</strong>, <strong>спад напруги <code>ΔU%</code></strong> та додає навантаження підщитів у баланс фаз головного вводу.</li>
+            <li>На схемі з'являються клікабельні плашки переходу <code>→ ЩО-1</code> / <code>← Від ГРЩ</code>.</li>
+          </ul>
+        </section>
+
+        <section id="s8">
+          <h2>8. Документація, наклейки 1:1 та Пам'ятка клієнта</h2>
+          <p>У вкладці <strong>Документація</strong> доступні 5 готових розділів із перемикачем охоплення (<em>Поточний щит</em> / <em>Увесь об'єкт</em>):</p>
+          <ol>
+            <li><strong>Специфікація (BOM):</strong> корпус, рейки, шини, згруповані модулі, гребінки, міжщитові кабелі, монтажний провід із заданим % запасу та автоматичний підрахунок одинарних/подвійних гільз <code>НШВІ</code> / <code>НШВІ-2</code>. Експорт у CSV.</li>
+            <li><strong>Лист з'єднань:</strong> покрокова таблиця для монтажника (<em>Мітка · Звідки:Клема → Куди:Клема · Переріз · Колір · Довжина · Гільза</em>). Експорт у CSV.</li>
+            <li><strong>Бірки дротів:</strong> друковані маркери (компактні або обгортні) для маркування кінців проводів.</li>
+            <li><strong>Наклейки 1:1:</strong> точні за шириною смужки під кожну DIN-рейку (12 / 15 / 18 мм), стилі <em>Кольоровий акцент</em>, <em>Монохром</em> та <em>Ілюстрований</em> (із піктограмами споживачів). Друк і експорт 1:1 SVG.</li>
+            <li><strong>Пам'ятка клієнта:</strong> зрозуміле нетехнічне пояснення щита для власника житла з картою рейок, алгоритмом дій при спрацюванні захисту, логотипом майстра та офлайн QR-кодом контактів.</li>
+          </ol>
+          <div class="callout callout-info">
+            <strong>Порада щодо друку наклейок 1:1:</strong>
+            у вікні друку PDF обов'язково виберіть масштаб <strong>100% (Фактичний розмір)</strong>, вимкнувши «Припасувати до сторінки»,
+            щоб ширина комірок точно збігалася з реальними модулями <code>18 мм</code>.
+          </div>
+        </section>
+
+        <section id="s9">
+          <h2>9. Налаштування, гарячі клавіші та оновлення</h2>
+          <p>
+            Усі глобальні параметри зібрано у вікні <strong>Налаштування (<kbd>Ctrl</kbd>+<kbd>,</kbd>)</strong> із 6 категоріями:
+            <em>Загальні</em>, <em>Компанія та брендинг</em> (профіль, логотип, QR), <em>Новий проєкт</em>, <em>Вигляд щита та схеми</em>,
+            <em>Документація, друк і експорт</em>, <em>Про програму й оновлення</em>.
+          </p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Комбінація клавіш</th><th>Дія</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Зберегти проєкт (<code>.electro.json</code>)</td></tr>
+                <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Відкрити проєкт (із попередженням про незбережені зміни)</td></tr>
+                <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Скасувати останню дію (Undo)</td></tr>
+                <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Повторити дію (Redo)</td></tr>
+                <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Відкрити / закрити Налаштування</td></tr>
+                <tr><td><kbd>Del</kbd> / <kbd>Backspace</kbd></td><td>Видалити виділений модуль, провід або гребінку</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Зняти виділення або закрити активний діалог</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Перевірка оновлень і зворотний зв'язок</h3>
+          <ul>
+            <li>При запуску Electro перевіряє файл <code>latest.json</code> на офіційному сайті. Якщо вийшла нова версія, можна одразу перейти до завантаження, прочитати список змін або <strong>пропустити саме цю версію</strong>.</li>
+            <li>Автоперевірку можна вимкнути у вкладці <strong>«Про програму й оновлення»</strong>.</li>
+            <li>Знайшли помилку або маєте ідею? Створіть звернення на сторінці <a href="https://github.com/Electro-Panel/electro-panel.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>© 2026 Дмитро Вялков / Dmytro Vialkov · MIT License</div>
+        <div class="footer-links">
+          <a href="../">Головна</a>
+          <a href="./en.html">English Manual</a>
+          <a href="./Electro-Manual-v1.0-UK.pdf" download>PDF (UK)</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const html = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        function applyTheme(t) {
+          const safe = t === 'dark' ? 'dark' : 'light';
+          html.setAttribute('data-theme', safe);
+          themeBtn.textContent = safe === 'dark' ? '☀' : '☾';
+          try { localStorage.setItem('electro-site-theme', safe); } catch (_) {}
+        }
+        window.toggleSiteTheme = function () {
+          applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        };
+        let saved = null;
+        try { saved = localStorage.getItem('electro-site-theme'); } catch (_) {}
+        applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      })();
+    </script>
+  </body>
+</html>

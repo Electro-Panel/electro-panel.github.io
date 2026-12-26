@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="uk" data-lang="uk" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electro — Panel &amp; Schematic Studio (v1.0.0)</title>
+    <meta
+      name="description"
+      content="Local-first Windows Desktop studio for designing DIN-rail electrical distribution panels, IEC single-line schematics, safety checks, BOMs, 1:1 DIN labels, and client guides."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./">
+          <img src="./assets/icon.png" alt="Electro" />
+          <span>Electro</span>
+          <span class="brand-ver">v1.0.0</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#features">
+            <span data-lang-block="uk">Можливості</span>
+            <span data-lang-block="en">Features</span>
+          </a>
+          <a href="./docs/" data-lang-block="uk">Інструкція</a>
+          <a href="./docs/en.html" data-lang-block="en">Manual</a>
+          <a href="#docs">
+            <span data-lang-block="uk">PDF</span>
+            <span data-lang-block="en">PDF</span>
+          </a>
+          <a href="#changelog">
+            <span data-lang-block="uk">Зміни</span>
+            <span data-lang-block="en">Changelog</span>
+          </a>
+          <a href="https://github.com/Electro-Panel/electro-panel.github.io/issues" target="_blank" rel="noopener noreferrer">
+            Issues
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <button type="button" class="ctrl-btn" id="lang-uk" onclick="setSiteLang('uk')">UK</button>
+          <button type="button" class="ctrl-btn" id="lang-en" onclick="setSiteLang('en')">EN</button>
+          <button type="button" class="ctrl-btn" id="theme-toggle" onclick="toggleSiteTheme()" title="Theme">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-badge">
+          ⚡
+          <span data-lang-block="uk">Electro v1.0.0 · Windows 10/11 Desktop</span>
+          <span data-lang-block="en">Electro v1.0.0 · Windows 10/11 Desktop</span>
+        </div>
+
+        <h1 data-lang-block="uk">Проєктування електрощитів і однолінійних схем — офлайн і просто</h1>
+        <h1 data-lang-block="en">Electrical Panel &amp; Single-Line Schematic Designer — Offline &amp; Fast</h1>
+
+        <p class="hero-lead" data-lang-block="uk">
+          Безкоштовний десктопний інструмент для електриків і монтажників: інтерактивний DIN-щит,
+          IEC-схема, перевірка безпеки IEC 60364 / ПУЕ, специфікація (BOM), наклейки 1:1 та Пам'ятка клієнта —
+          усе в одному файлі <code>.electro.json</code>.
+        </p>
+        <p class="hero-lead" data-lang-block="en">
+          Free local-first desktop tool for electricians and panel builders: interactive DIN-rail layout,
+          IEC single-line schematic, IEC 60364 safety checks, BOM, 1:1 DIN labels, and Client Panel Guide —
+          all inside a single portable <code>.electro.json</code> file.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Electro-Panel/electro-panel.github.io/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ⬇
+            <span data-lang-block="uk">Завантажити для Windows</span>
+            <span data-lang-block="en">Download for Windows</span>
+          </a>
+          <a class="btn" href="./docs/" data-lang-block="uk">📘 Відкрити інструкцію</a>
+          <a class="btn" href="./docs/en.html" data-lang-block="en">📘 Open User Manual</a>
+          <a class="btn" href="./docs/Electro-Manual-v1.0-UK.pdf" download data-lang-block="uk">📄 PDF (UK)</a>
+          <a class="btn" href="./docs/Electro-Manual-v1.0-EN.pdf" download data-lang-block="en">📄 PDF (EN)</a>
+        </div>
+
+        <div class="hero-meta">
+          <span data-lang-block="uk">Без акаунтів і хмари · Повністю офлайн · Мови: Українська / English</span>
+          <span data-lang-block="en">No accounts or cloud required · 100% offline · Languages: Ukrainian / English</span>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <h2 class="section-title" data-lang-block="uk">Ключові можливості v1.0.0</h2>
+        <h2 class="section-title" data-lang-block="en">Key Features in v1.0.0</h2>
+        <p class="section-subtitle" data-lang-block="uk">
+          Єдина модель даних: зміни на DIN-щиті миттєво синхронізуються зі схемою, діагностикою та документацією.
+        </p>
+        <p class="section-subtitle" data-lang-block="en">
+          Single source of truth: changes on the DIN panel immediately sync with the schematic, diagnostics, and documentation.
+        </p>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">▤</div>
+            <h3 data-lang-block="uk">DIN-щит і 17 універсальних компонентів</h3>
+            <h3 data-lang-block="en">DIN Panel &amp; 17 Universal Devices</h3>
+            <p data-lang-block="uk">
+              Точність до міліметра (<code>1 мод = 18 мм</code>), корпуси <code>1×12</code>–<code>6×24</code>,
+              шини <code>PE/N</code>, 1/2/3-ярусні клемники, тримачі запобіжників <code>FU</code>,
+              перемикачі <code>I-0-II</code>, крос-модулі, лічильники, гребінки та 3 режими укладки дротів із двоколірним маркуванням.
+            </p>
+            <p data-lang-block="en">
+              Millimeter precision (<code>1 mod = 18 mm</code>), enclosures <code>1×12</code>–<code>6×24</code>,
+              <code>PE/N</code> busbars, 1/2/3-tier terminal blocks, fuse holders <code>FU</code>,
+              <code>I-0-II</code> transfer switches, distribution blocks, energy meters, comb busbars, and 3 wire routing modes with bi-color insulation.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⏚</div>
+            <h3 data-lang-block="uk">Однолінійна IEC-схема та мітки дротів</h3>
+            <h3 data-lang-block="en">IEC Single-Line Schematic &amp; Wire Tags</h3>
+            <p data-lang-block="uk">
+              Стилі вузлів <code>IEC</code> та <code>Картки</code>, дерево живлення, авторозкладка,
+              підсвітка всього ланцюга, компактні прапорці шин <code>N/PE</code>, режим <code>Net Labels</code>
+              і автогенерація унікальних міток проводів (<code>W1</code>, <code>L1-01</code>, адресні).
+            </p>
+            <p data-lang-block="en">
+              <code>IEC</code> and <code>Cards</code> node styles, hierarchical power-tree auto-layout,
+              upstream/downstream chain highlight, compact <code>N/PE</code> flags, <code>Net Labels</code>
+              cross-reference mode, and automatic unique wire tags (<code>W1</code>, <code>L1-01</code>, address).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✓</div>
+            <h3 data-lang-block="uk">Перевірки безпеки IEC 60364 / ПУЕ</h3>
+            <h3 data-lang-block="en">Safety Diagnostics (IEC 60364)</h3>
+            <p data-lang-block="uk">
+              Перевірка відповідності перерізу <code>Cu/Al</code> до номіналу захисту, каскадної селективності автоматів
+              і ПЗВ, перевантаження ПЗВ, прогалин у гребінках та балансу навантаження по фазах <code>L1/L2/L3</code>.
+            </p>
+            <p data-lang-block="en">
+              Live checks for <code>Cu/Al</code> wire cross-section vs. breaker rating, breaker and RCD selectivity cascades,
+              RCD overload protection, comb busbar gaps, and 3-phase load balance (<code>L1/L2/L3</code>).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📄</div>
+            <h3 data-lang-block="uk">Документація, наклейки 1:1 та Пам'ятка</h3>
+            <h3 data-lang-block="en">Docs, 1:1 Labels &amp; Client Guide</h3>
+            <p data-lang-block="uk">
+              Специфікація (BOM) з гільзами <code>НШВІ</code> / <code>НШВІ-2</code>, покроковий Лист з'єднань,
+              аркуш бірок проводів, ілюстровані наклейки 1:1 із піктограмами, брендована Пам'ятка клієнта з логотипом
+              і офлайн QR-кодом, експорт CSV/SVG.
+            </p>
+            <p data-lang-block="en">
+              Bill of Materials (BOM) with single/twin bootlace ferrules, electrician Wiring List, printable wire markers,
+              1:1 illustrated DIN labels with pictograms, branded Client Panel Guide with logo &amp; offline QR code, CSV/SVG export.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⊞</div>
+            <h3 data-lang-block="uk">Мультищитові проєкти об'єкта</h3>
+            <h3 data-lang-block="en">Multi-Panel Projects</h3>
+            <p data-lang-block="uk">
+              Проєктуйте всі щити квартири чи будинку (<code>ГРЩ</code> + поверхові підщити) в одному файлі.
+              Міжщитові кабелі живлення, розрахунок спаду напруги <code>ΔU%</code>, наскрізна селективність і зведений BOM.
+            </p>
+            <p data-lang-block="en">
+              Design every panel in an apartment or house (main panel + sub-panels) in a single project file.
+              Inter-panel trunk cables, voltage drop (<code>ΔU%</code>), cross-panel selectivity, and consolidated BOM.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">↗</div>
+            <h3 data-lang-block="uk">Двомоніторність та приватність</h3>
+            <h3 data-lang-block="en">Multi-Monitor &amp; Local-First</h3>
+            <p data-lang-block="uk">
+              Винесіть <code>Щит</code> або <code>Схему</code> в окреме нативне вікно Windows із живою синхронізацією,
+              спільним <code>Undo / Redo</code> та незалежним переглядом щитів. Усі дані зберігаються лише на вашому ПК.
+            </p>
+            <p data-lang-block="en">
+              Pop out <code>Panel</code> or <code>Schematic</code> into a second native Windows window with live sync,
+              shared <code>Undo / Redo</code>, and independent panel browsing. Your files never leave your computer.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- WINDOWS INSTALL NOTE -->
+      <section class="section" id="install">
+        <div class="callout callout-warn">
+          <div data-lang-block="uk">
+            <strong>Примітка щодо встановлення на Windows 10/11 (SmartScreen)</strong>
+            Для першого тестового релізу v1.0.0 інсталятор <code>Electro_1.0.0_x64-setup.exe</code> (рекомендовано)
+            або <code>.msi</code> не має платного сертифіката підпису коду. Якщо Windows Defender SmartScreen покаже
+            попередження <em>«Windows захистила ваш ПК»</em>, натисніть <strong>«Докладніше» → «Виконати в будь-якому разі»</strong>.
+          </div>
+          <div data-lang-block="en">
+            <strong>Windows 10/11 Installation Note (SmartScreen)</strong>
+            For this initial v1.0.0 release, the <code>Electro_1.0.0_x64-setup.exe</code> (recommended) or
+            <code>.msi</code> installer is not yet code-signed with a commercial certificate. If Windows Defender SmartScreen
+            displays <em>“Windows protected your PC”</em>, click <strong>More info → Run anyway</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- MANUALS & PDF -->
+      <section class="section" id="docs">
+        <h2 class="section-title" data-lang-block="uk">Інструкція користувача (Веб та PDF)</h2>
+        <h2 class="section-title" data-lang-block="en">User Manual (Web &amp; PDF)</h2>
+        <p class="section-subtitle" data-lang-block="uk">
+          Повний посібник від встановлення до друку наклейок 1:1 та налаштування мультищитового проєкту.
+        </p>
+        <p class="section-subtitle" data-lang-block="en">
+          Complete guide from installation to 1:1 label printing and multi-panel project setup.
+        </p>
+
+        <div class="docs-grid">
+          <article class="card">
+            <h3>🇺🇦 Українська версія</h3>
+            <p>
+              Повна покрокова інструкція для версії v1.0.0: 17 компонентів, укладка дротів, перевірки ПУЕ,
+              мітки проводів, документація, гарячі клавіші та мультимоніторний режим.
+            </p>
+            <div class="docs-card-actions">
+              <a class="btn btn-primary btn-sm" href="./docs/">Читати онлайн</a>
+              <a class="btn btn-sm" href="./docs/Electro-Manual-v1.0-UK.pdf" download>⬇ Завантажити PDF</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>🇬🇧 English Version</h3>
+            <p>
+              Full step-by-step manual for v1.0.0 covering all 17 components, wire routing, IEC 60364 checks,
+              wire tags, documentation pack, keyboard shortcuts, and multi-monitor mode.
+            </p>
+            <div class="docs-card-actions">
+              <a class="btn btn-primary btn-sm" href="./docs/en.html">Read Online</a>
+              <a class="btn btn-sm" href="./docs/Electro-Manual-v1.0-EN.pdf" download>⬇ Download PDF</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHANGELOG -->
+      <section class="section" id="changelog">
+        <h2 class="section-title" data-lang-block="uk">Історія оновлень</h2>
+        <h2 class="section-title" data-lang-block="en">Changelog</h2>
+
+        <div class="changelog-box">
+          <div class="changelog-head">
+            <span class="changelog-tag">v1.0.0</span>
+            <strong>2026-12-26</strong>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">
+              <span data-lang-block="uk">— Перший стабільний реліз Windows Desktop</span>
+              <span data-lang-block="en">— First Stable Windows Desktop Release</span>
+            </span>
+          </div>
+          <ul data-lang-block="uk">
+            <li>Інтерактивний DIN-щит, універсальні шини <code>PE/N</code>, 1/2/3-ярусні клемники та гребінчасті шини.</li>
+            <li>Чистий універсальний каталог із <strong>17 базовими компонентами</strong> (вкл. <code>FU</code>, <code>QST I-0-II</code>, <code>XD</code>, <code>WH</code>, <code>KVS</code>, <code>KL</code>, <code>XS</code>, <code>HL</code>, <code>PS</code>).</li>
+            <li>Однолінійна IEC-схема, режим <code>Спліт</code>, 3 режими укладки та двоколірне маркування дротів.</li>
+            <li>Мітки проводів і кабелів (<code>Net Labels</code>), друк кабельних маркерів та перевірки IEC 60364 / ПУЕ.</li>
+            <li>Специфікація (BOM) з гільзами <code>НШВІ</code>, Лист з'єднань, ілюстровані наклейки 1:1 та Пам'ятка клієнта з логотипом і QR.</li>
+            <li>Мультищитові проєкти (<code>schemaVersion: 2</code>), міжщитові кабелі, розрахунок <code>ΔU%</code> і зведений BOM.</li>
+            <li>Мультимоніторні вікна в Tauri, єдине вікно налаштувань (<code>Ctrl+,</code>), темна тема підвищеної контрастності та перевірка оновлень.</li>
+          </ul>
+          <ul data-lang-block="en">
+            <li>Interactive DIN panel, universal <code>PE/N</code> busbars, 1/2/3-tier terminal blocks, and comb busbars.</li>
+            <li>Clean brand-free catalog with <strong>17 universal components</strong> (incl. <code>FU</code>, <code>QST I-0-II</code>, <code>XD</code>, <code>WH</code>, <code>KVS</code>, <code>KL</code>, <code>XS</code>, <code>HL</code>, <code>PS</code>).</li>
+            <li>IEC single-line schematic, <code>Split</code> mode, 3 panel wire routing modes, and bi-color insulation marking.</li>
+            <li>Wire &amp; cable tags (<code>Net Labels</code>), printable wire markers, and IEC 60364 safety checks.</li>
+            <li>BOM with single/twin ferrules, Wiring List, 1:1 illustrated DIN labels, and branded Client Guide with offline QR code.</li>
+            <li>Multi-panel projects (<code>schemaVersion: 2</code>), inter-panel trunk cables, voltage drop (<code>ΔU%</code>), and consolidated BOM.</li>
+            <li>Tauri multi-monitor detached windows, unified Settings modal (<code>Ctrl+,</code>), high-contrast Dark theme, and startup update checker.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>© 2026 Дмитро Вялков / Dmytro Vialkov · MIT License</div>
+        <div class="footer-links">
+          <a href="./docs/" data-lang-block="uk">Інструкція (UK)</a>
+          <a href="./docs/en.html" data-lang-block="en">Manual (EN)</a>
+          <a href="https://github.com/Electro-Panel/electro-panel.github.io/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Electro-Panel/electro-panel.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          <a href="./latest.json">latest.json</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const html = document.documentElement;
+        const langUkBtn = document.getElementById('lang-uk');
+        const langEnBtn = document.getElementById('lang-en');
+        const themeBtn = document.getElementById('theme-toggle');
+
+        function applyLang(lang) {
+          const safe = lang === 'en' ? 'en' : 'uk';
+          html.setAttribute('data-lang', safe);
+          html.setAttribute('lang', safe);
+          langUkBtn.classList.toggle('active', safe === 'uk');
+          langEnBtn.classList.toggle('active', safe === 'en');
+          try {
+            localStorage.setItem('electro-site-lang', safe);
+          } catch (_) {}
+        }
+
+        function applyTheme(theme) {
+          const safe = theme === 'dark' ? 'dark' : 'light';
+          html.setAttribute('data-theme', safe);
+          themeBtn.textContent = safe === 'dark' ? '☀' : '☾';
+          try {
+            localStorage.setItem('electro-site-theme', safe);
+          } catch (_) {}
+        }
+
+        window.setSiteLang = applyLang;
+        window.toggleSiteTheme = function () {
+          applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        };
+
+        let savedLang = null;
+        let savedTheme = null;
+        try {
+          savedLang = localStorage.getItem('electro-site-lang');
+          savedTheme = localStorage.getItem('electro-site-theme');
+        } catch (_) {}
+
+        if (savedLang) {
+          applyLang(savedLang);
+        } else {
+          const navLang = (navigator.language || '').toLowerCase();
+          applyLang(navLang.startsWith('uk') ? 'uk' : 'en');
+        }
+
+        if (savedTheme) {
+          applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
+        }
+      })();
+    </script>
+  </body>
+</html>
