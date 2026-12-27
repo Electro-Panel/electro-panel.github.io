@@ -6,8 +6,8 @@ Public website, user manuals (Web + printable A4 PDF), update manifest (`latest.
 - **User Manual (UK):** https://electro-panel.github.io/docs/
 - **User Manual (EN):** https://electro-panel.github.io/docs/en.html
 - **PDF Manuals:**
-  - `docs/Electro-Manual-v1.0-UK.pdf`
-  - `docs/Electro-Manual-v1.0-EN.pdf`
+  - `docs/Electro-Manual-v1.1-UK.pdf`
+  - `docs/Electro-Manual-v1.1-EN.pdf`
 - **Downloads:** https://github.com/Electro-Panel/electro-panel.github.io/releases
 - **Issues & Feedback:** https://github.com/Electro-Panel/electro-panel.github.io/issues
 

@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
-  "publishedAt": "2026-12-26",
+  "version": "1.1.0",
+  "publishedAt": "2026-12-27",
   "downloadUrl": "https://github.com/Electro-Panel/electro-panel.github.io/releases/latest",
   "releaseNotesUrl": "https://electro-panel.github.io/#changelog",
   "websiteUrl": "https://electro-panel.github.io/",
   "summary": {
-    "uk": "Перший стабільний реліз Electro v1.0.0 для Windows Desktop: 17 універсальних DIN-компонентів, однолінійні IEC-схеми, перевірки безпеки IEC 60364 / ПУЕ, мультищитові проєкти, специфікація (BOM), наклейки 1:1, Пам'ятка клієнта та двомоніторний режим.",
-    "en": "First stable Electro v1.0.0 release for Windows Desktop: 17 universal DIN-rail components, IEC single-line schematics, IEC 60364 safety checks, multi-panel projects, BOM, 1:1 illustrated DIN labels, Client Panel Guide, and multi-monitor support."
+    "uk": "Реліз Electro v1.1.0 для Windows Desktop: 25 універсальних DIN-пристроїв і префікси позначень (IEC / ДСТУ), модульні каталоги компонентів (.electro-catalog.json) з автокомплітом, приміщення й категорії груп та наклейки 1:1 рівня Semiolog із профілями корпусів і калібруванням принтера.",
+    "en": "Electro v1.1.0 for Windows Desktop: 25 universal DIN-rail devices and configurable designation prefixes (IEC / DSTU), modular component catalogs (.electro-catalog.json) with autocomplete, rooms and circuit categories, and Semiolog-grade 1:1 DIN labels with enclosure profiles and printer calibration."
   }
 }

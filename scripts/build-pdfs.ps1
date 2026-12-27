@@ -20,11 +20,11 @@ Write-Host "Using browser: $browser"
 $jobs = @(
   @{
     Input  = Join-Path $docsDir "index.html"
-    Output = Join-Path $docsDir "Electro-Manual-v1.0-UK.pdf"
+    Output = Join-Path $docsDir "Electro-Manual-v1.1-UK.pdf"
   },
   @{
     Input  = Join-Path $docsDir "en.html"
-    Output = Join-Path $docsDir "Electro-Manual-v1.0-EN.pdf"
+    Output = Join-Path $docsDir "Electro-Manual-v1.1-EN.pdf"
   }
 )
 

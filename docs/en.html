@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Electro v1.0.0 — User Manual (EN)</title>
+    <title>Electro v1.1.0 — User Manual (EN)</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="stylesheet" href="../styles.css" />
   </head>
@@ -13,12 +13,12 @@
         <a class="brand" href="../">
           <img src="../assets/icon.png" alt="Electro" />
           <span>Electro</span>
-          <span class="brand-ver">v1.0.0</span>
+          <span class="brand-ver">v1.1.0</span>
         </a>
 
         <nav class="nav-links">
           <a href="../">← Home</a>
-          <a href="./Electro-Manual-v1.0-EN.pdf" download>⬇ Download PDF</a>
+          <a href="./Electro-Manual-v1.1-EN.pdf" download>⬇ Download PDF</a>
           <a href="https://github.com/Electro-Panel/electro-panel.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         </nav>
 
@@ -37,7 +37,7 @@
         <ol>
           <li><a href="#s1">Installation &amp; First Run</a></li>
           <li><a href="#s2">Workspaces &amp; Dual Monitors</a></li>
-          <li><a href="#s3">DIN Panel &amp; 17 Devices</a></li>
+          <li><a href="#s3">DIN Panel, 25 Devices &amp; Catalogs</a></li>
           <li><a href="#s4">Device Inspector</a></li>
           <li><a href="#s5">Single-Line Schematic &amp; Tags</a></li>
           <li><a href="#s6">Safety Diagnostics (IEC 60364)</a></li>
@@ -54,7 +54,7 @@
             <div>
               <h1>Electro — User Manual</h1>
               <div class="print-cover-meta">
-                Version <strong>1.0.0</strong> · Windows 10/11 Desktop · Author: Dmytro Vialkov · https://electro-panel.github.io/
+                Version <strong>1.1.0</strong> · Windows 10/11 Desktop · Author: Dmytro Vialkov · https://electro-panel.github.io/
               </div>
             </div>
           </div>
@@ -71,9 +71,9 @@
           <h3>Installing on Windows 10/11</h3>
           <ol>
             <li>Download the installer from <a href="https://github.com/Electro-Panel/electro-panel.github.io/releases/latest">Releases</a>:
-              <strong><code>Electro_1.0.0_x64-setup.exe</code></strong> (recommended) or <code>Electro_1.0.0_x64_en-US.msi</code>.</li>
+              <strong><code>Electro_1.1.0_x64-setup.exe</code></strong> (recommended) or <code>Electro_1.1.0_x64_en-US.msi</code>.</li>
             <li>Run the installer and follow the setup wizard.</li>
-            <li>Because v1.0.0 is not yet signed with a commercial code-signing certificate, Windows Defender SmartScreen may display
+            <li>Because v1.1.0 is not yet signed with a commercial code-signing certificate, Windows Defender SmartScreen may display
               <em>“Windows protected your PC”</em>. Click <strong>More info → Run anyway</strong>.</li>
           </ol>
 
@@ -111,15 +111,15 @@
         </section>
 
         <section id="s3">
-          <h2>3. DIN Panel Designer &amp; 17 Universal Devices</h2>
+          <h2>3. DIN Panel Designer, 25 Universal Devices &amp; Modular Catalogs</h2>
           <p>
             Enclosures consist of independent DIN rails (<code>1 module = 18 mm</code>) plus configurable top/bottom busbar zones
             (<code>PE</code>, <code>N</code>, <code>+24V</code>, <code>0V</code>, or custom). Presets range from <code>1×12</code>
             to <code>6×24</code>, and every rail or busbar can be customized under the <strong>Enclosure</strong> tab.
           </p>
           <p>
-            Version <strong>v1.0.0</strong> includes a clean, brand-free catalog of <strong>17 universal DIN-rail devices</strong>.
-            You can still enter manufacturer, series, model, and part number manually in the Inspector for BOM export.
+            Version <strong>v1.1.0</strong> includes a clean, brand-free catalog of <strong>25 universal DIN-rail devices</strong>.
+            You can enter manufacturer, series, model, and part number manually in the Inspector or save configured devices into reusable catalogs.
           </p>
 
           <div class="doc-table-wrap">
@@ -139,6 +139,7 @@
                 <tr><td><span class="mono-badge">QF</span></td><td>Circuit Breaker (MCB)</td><td>1 mod (18 mm)</td><td>1P–4P</td><td>1 / 2</td><td>Overload and short-circuit protection (B / C / D)</td></tr>
                 <tr><td><span class="mono-badge">QFD</span></td><td>RCD (RCCB)</td><td>2 mod (36 mm)</td><td>2P / 4P</td><td>1,N / 2,N</td><td>Residual current / earth leakage protection (AC/A/B/F)</td></tr>
                 <tr><td><span class="mono-badge">QFA</span></td><td>RCBO</td><td>2 mod (36 mm)</td><td>2P / 4P</td><td>1,N / 2,N</td><td>Combined overcurrent and earth-leakage breaker</td></tr>
+                <tr><td><span class="mono-badge">QAF</span></td><td>AFDD</td><td>2 mod (36 mm)</td><td>2P</td><td>1,N / 2,N</td><td>Arc-fault detection combined with overload, short-circuit, and leakage protection</td></tr>
                 <tr><td><span class="mono-badge">FU</span></td><td>Fuse Holder (10×38)</td><td>1 mod (18 mm)</td><td>1P–4P</td><td>1 / 2</td><td>Backup protection for SPDs, metering, and control circuits</td></tr>
                 <tr><td><span class="mono-badge">QST</span></td><td>Transfer Switch I-0-II</td><td>4 mod (72 mm)</td><td>2P / 4P</td><td>I, II / OUT</td><td>Manual source changeover (Grid — 0 — Generator / Inverter)</td></tr>
                 <tr><td><span class="mono-badge">XD</span></td><td>Distribution Block</td><td>4 mod (72 mm)</td><td>1P–4P</td><td>L1,L2,L3,N</td><td>Compact DIN-rail phase and neutral splitter block</td></tr>
@@ -147,14 +148,27 @@
                 <tr><td><span class="mono-badge">KVS</span></td><td>Phase Selector Relay</td><td>3 mod (54 mm)</td><td>3P</td><td>L1,L2,L3,N / L,N</td><td>Auto-switches a critical 1-phase load to a healthy phase</td></tr>
                 <tr><td><span class="mono-badge">KM</span></td><td>Modular Contactor</td><td>1 mod (18 mm)</td><td>2P / 4P</td><td>1,2 + A1,A2</td><td>Control-driven switching of power loads</td></tr>
                 <tr><td><span class="mono-badge">KL</span></td><td>Impulse Relay</td><td>1 mod (18 mm)</td><td>1P / 2P</td><td>1,2 + A1,A2</td><td>Latching relay for multi-point push-button lighting</td></tr>
+                <tr><td><span class="mono-badge">KT</span></td><td>Modular Timer</td><td>1 mod (18 mm)</td><td>1P</td><td>L,N + COM,NO,NC</td><td>Weekly or daily scheduled switching of loads</td></tr>
+                <tr><td><span class="mono-badge">KR</span></td><td>Twilight Relay</td><td>1 mod (18 mm)</td><td>1P</td><td>L,N + sensor + COM,NO</td><td>Automatic outdoor lighting control via light sensor</td></tr>
+                <tr><td><span class="mono-badge">UD</span></td><td>Modular Dimmer</td><td>1 mod (18 mm)</td><td>1P</td><td>L,N / OUT + BTN</td><td>Push-button brightness control for lighting (incl. LED)</td></tr>
                 <tr><td><span class="mono-badge">FV</span></td><td>Surge Protector (SPD)</td><td>2 mod (36 mm)</td><td>2P / 4P</td><td>L,N / PE</td><td>Transient surge and lightning overvoltage protection</td></tr>
                 <tr><td><span class="mono-badge">XS</span></td><td>DIN Rail Socket</td><td>2.5 mod (45 mm)</td><td>2P+PE</td><td>L, N, PE</td><td>Service outlet for routers, controllers, or tools</td></tr>
                 <tr><td><span class="mono-badge">HL</span></td><td>Indicator Lamp</td><td>1 mod (18 mm)</td><td>1P / 3P</td><td>L,N / L1-L3,N</td><td>Visual single- or 3-phase presence indication</td></tr>
+                <tr><td><span class="mono-badge">HA</span></td><td>Modular Bell / Buzzer</td><td>1 mod (18 mm)</td><td>1P</td><td>L,N / A1,A2</td><td>Audible alert or DIN-rail doorbell unit</td></tr>
+                <tr><td><span class="mono-badge">T</span></td><td>Modular Transformer</td><td>2 mod (36 mm)</td><td>2P</td><td>PRI / SEC 8–24V</td><td>Low-voltage AC supply for bells and control circuits</td></tr>
                 <tr><td><span class="mono-badge">PS</span></td><td>DC Power Supply</td><td>2 mod (36 mm)</td><td>2P</td><td>L,N,PE / +V,-V</td><td>AC → DC (12V / 24V) supply for LEDs and automation</td></tr>
+                <tr><td><span class="mono-badge">SF</span></td><td>Auxiliary Contact</td><td>0.5 mod (9 mm)</td><td>1CO / 1NO+1NC</td><td>11,12,14</td><td>Status or position signaling add-on for protective devices</td></tr>
+                <tr><td><span class="mono-badge">YA</span></td><td>Shunt Trip</td><td>0.5 mod (9 mm)</td><td>—</td><td>A1,A2</td><td>Remote tripping coil for circuit breakers</td></tr>
                 <tr><td><span class="mono-badge">XT</span></td><td>DIN Terminal Block</td><td>6 mm</td><td>1/2/3 tier</td><td>L / N / PE</td><td>Independent 1-, 2-, and 3-level feed-through terminals</td></tr>
               </tbody>
             </table>
           </div>
+
+          <h3>Designation Prefixes &amp; Modular Component Catalogs</h3>
+          <ul>
+            <li><strong>Designation prefixes:</strong> choose between standard presets (<code>IEC</code> / <code>DSTU</code>) or define custom per-kind prefixes in <em>Settings</em>.</li>
+            <li><strong>Modular component catalogs (<code>.electro-catalog.json</code>):</strong> the left sidebar provides <em>Universal</em> and <em>Catalogs</em> tabs. Create custom packs, save configured devices directly from the Inspector, use autocomplete, and import/export catalogs with <code>id</code> conflict resolution.</li>
+          </ul>
 
           <h3>Comb Busbars &amp; Wire Routing</h3>
           <ul>
@@ -174,7 +188,8 @@
             <li><strong>Load model:</strong> connected power (<code>kW</code>), demand factor (<code>Kp</code>), and <code>cos φ</code> for load current and phase-balance calculations.</li>
             <li><strong>Terminals:</strong> rename or swap physical terminal labels (e.g. <code>N</code> on left vs. right).</li>
             <li><strong>1:1 label icon:</strong> automatic bilingual keyword matching, searchable picker, hidden, or custom SVG upload.</li>
-            <li><strong>BOM specification:</strong> manual <em>Manufacturer</em>, <em>Series</em>, <em>Model</em>, and <em>Part Number</em> fields.</li>
+            <li><strong>Rooms &amp; circuit categories:</strong> assign each device to a room and category for quick filtering/highlighting on Panel and Schematic and grouping in the Client Panel Guide.</li>
+            <li><strong>BOM specification &amp; catalogs:</strong> <em>Manufacturer</em>, <em>Series</em>, <em>Model</em>, and <em>Part Number</em> fields with autocomplete from enabled catalogs plus inline save-to-catalog (with duplicate detection).</li>
           </ul>
         </section>
 
@@ -219,8 +234,8 @@
             <li><strong>Bill of Materials (BOM):</strong> enclosures, busbars, grouped devices, comb busbars, trunk cables, wires with reserve %, and single/twin bootlace ferrule counts. CSV export included.</li>
             <li><strong>Wiring List:</strong> step-by-step builder table (<em>Tag · From:Terminal → To:Terminal · Section · Color · Length · Ferrule</em>) with CSV export.</li>
             <li><strong>Wire Markers:</strong> compact or wrap-around printable marker sheets.</li>
-            <li><strong>1:1 DIN Labels:</strong> exact millimeter strips per rail (12 / 15 / 18 mm) in <em>Color Accent</em>, <em>Monochrome</em>, or <em>Illustrated</em> (consumer pictograms) styles. Print &amp; 1:1 SVG export.</li>
-            <li><strong>Client Panel Guide:</strong> plain-language owner handbook with visual rail map, safe trip troubleshooting steps, optional master logo, and offline SVG QR code.</li>
+            <li><strong>1:1 DIN Labels (Semiolog-grade):</strong> exact millimeter strips for universal sizes (<code>12 / 15 / 18 mm</code>), enclosure profiles (<em>Hager Volta / Golf / Univers</em>, <em>ABB UK600 / Mistral</em>, <em>Schneider Easy9 / Pragma</em>, <em>ETI ECH/ECT</em>), or custom height (<code>8–30 mm</code>). Supports <em>Color Accent</em>, <em>Monochrome</em>, and <em>Illustrated</em> styles, category/room color coding (stripe or tint + optional group bands), a <code>100×20 mm</code> printer calibration ruler with fine scale (<code>90–110%</code>), print, and 1:1 SVG export.</li>
+            <li><strong>Client Panel Guide:</strong> plain-language owner handbook with visual rail map, room-grouped circuits, safe trip troubleshooting steps, optional master logo, and offline SVG QR code.</li>
           </ol>
           <div class="callout callout-info">
             <strong>1:1 Label Printing Tip:</strong>
@@ -231,9 +246,9 @@
         <section id="s9">
           <h2>9. Settings, Keyboard Shortcuts &amp; Updates</h2>
           <p>
-            Press <kbd>Ctrl</kbd>+<kbd>,</kbd> to open the unified <strong>Settings</strong> window with 6 categories:
+            Press <kbd>Ctrl</kbd>+<kbd>,</kbd> to open the unified <strong>Settings</strong> window with 7 categories:
             <em>General</em>, <em>Company &amp; Branding</em>, <em>New Project Defaults</em>, <em>View Defaults</em>,
-            <em>Docs, Print &amp; Export</em>, and <em>About &amp; Updates</em>.
+            <em>Docs, Print &amp; Export</em>, <em>Component Catalogs</em>, and <em>About &amp; Updates</em>.
           </p>
 
           <div class="doc-table-wrap">
@@ -269,7 +284,7 @@
         <div class="footer-links">
           <a href="../">Home</a>
           <a href="./index.html">Українська версія</a>
-          <a href="./Electro-Manual-v1.0-EN.pdf" download>PDF (EN)</a>
+          <a href="./Electro-Manual-v1.1-EN.pdf" download>PDF (EN)</a>
         </div>
       </div>
     </footer>
